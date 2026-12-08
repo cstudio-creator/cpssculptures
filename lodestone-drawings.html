@@ -7,6 +7,23 @@
   <link rel="icon" type="image/png" href="favicon.jpg">
 
   <style>
+
+.lightbox {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+background: rgba(20,20,20,0.88);
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-out;
+}
+.lightbox img {
+  max-width: 98vw;
+  max-height: auto;
+  object-fit: contain;
+  box-shadow: 0 0 40px rgba(0,0,0,0.5);
+}
     body {
       margin: 0;
       padding: 0;
@@ -50,11 +67,17 @@
       justify-content: center;
     }
 
-    .image-column img {
-      width: 78%;
-      height: auto;
-      display: block;
-    }
+.image-column img {
+  width: 78%;
+  height: auto;
+  display: block;
+  cursor: zoom-in;
+  transition: opacity 0.2s ease;
+}
+
+.image-column img:hover {
+  opacity: 0.92;
+}
 
     footer {
       text-align: center;
@@ -66,7 +89,16 @@
   </style>
 </head>
 
+
+
+
+
+
 <body>
+
+<div id="lightbox" class="lightbox">
+  <img id="lightbox-img" src="" alt="">
+</div>
 
   <div class="wrapper">
     <h1>lodestone drawings, 2010</h1>
@@ -76,15 +108,38 @@
     </p>
 
     <div class="image-column">
-      <figure><img src="images/lodestone-01.jpg" alt="lodestone drawing 1"></figure>
-      <figure><img src="images/lodestone-02.jpg" alt="lodestone drawing 2"></figure>
-      <figure><img src="images/lodestone-03.jpg" alt="lodestone drawing 3"></figure>
-      <figure><img src="images/lodestone-04.jpg" alt="lodestone drawing 4"></figure>
-      <figure><img src="images/lodestone-05.jpg" alt="lodestone drawing 5"></figure>
-      <figure><img src="images/lodestone-06a.jpg" alt="lodestone drawing 6"></figure>
+      <figure><img src="images/lodestone-2010-0.1-cps.jpg" alt="lodestone drawing 1"></figure>
+      <figure><img src="images/lodestone-2010-0.2-cps.jpg" alt="lodestone drawing 2"></figure>
+      <figure><img src="images/lodestone-2010-0.3-cps.jpg" alt="lodestone drawing 3"></figure>
+      <figure><img src="images/lodestone-2010-0.4-cps.jpg" alt="lodestone drawing 4"></figure>
+      <figure><img src="images/lodestone-2010-0.5-cps.jpg" alt="lodestone drawing 5"></figure>
+      <figure><img src="images/lodestone-2010-0.6-cps.jpg" alt="lodestone drawing 6"></figure>
     </div>
 
   </div>
+
+<script>
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+
+document.querySelectorAll('.image-column img').forEach(img => {
+  img.addEventListener('click', () => {
+    lightboxImg.src = img.src;
+    lightbox.style.display = 'flex';
+  });
+});
+
+lightbox.addEventListener('click', () => {
+  lightbox.style.display = 'none';
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    lightbox.style.display = 'none';
+  }
+});
+</script>
+
 
 </body>
 </html>
