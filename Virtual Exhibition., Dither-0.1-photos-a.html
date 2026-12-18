@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dither-0.1 2026.</title>
+  <meta name="description" content="Virtual Exhibition by cpssculptures, featuring cardboard and plaster works as found objects and abstract sculptures from 1982–2026.">
+  <link rel="icon" type="image/png" href="favicon.jpg">
+
+  <style>
+body {
+  max-width: 750px;
+  margin: 8px auto;
+  padding: 0 8px;
+  background: #eeeeee;
+  color: black;
+  font-family: serif;
+}
+
+.exhibition-image {
+  display: block;
+  width: 100%;
+  max-width: 750px;
+  height: auto;
+  margin-left: auto;
+  margin-right: auto;
+  cursor: zoom-in;
+}
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      inset: 0;
+      background: rgba(20,20,20,0.88);
+      justify-content: center;
+      align-items: center;
+      cursor: zoom-out;
+    }
+
+.lightbox img {
+  max-width: 70vw;
+  max-height: 70vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  box-shadow: 0 0 40px rgba(0,0,0,0.5);
+}
+  </style>
+</head>
+
+<body>
+
+<br>
+PHOTOS-1.
+<br><br>
+<strong>DITHER-0.1, 2026,</strong>
+<br>
+VIRTUALEXHIBITION
+<br><br>
+cpssculptures.
+<br><br><br><br><br><br><br>
+
+Calf-knee-thigh. 1986 - 2026. cps.
+<br><br>
+
+<img class="exhibition-image"
+     src="images/calf-knee-thigh-1986-2026-cps.jpg"
+     alt="Calf-knee-thigh">
+
+<br><br><br>
+
+Containers, 2026. cps.
+<br><br>
+
+<img class="exhibition-image"
+     src="images/container-2026-cps.jpg"
+     alt="Containers">
+
+<br><br><br>
+
+NGA-0.1, 1982 - 2026. cps.
+<br><br>
+
+<img class="exhibition-image"
+     src="images/NGA-0.1-1982-2026-cps.jpg"
+     alt="NGA-0.1">
+
+<br><br><br>
+
+Dither-0.1, Virtual Exhibition.
+<br><br>
+
+<img class="exhibition-image"
+     src="images/Dither-0.1-2026-cpssculptures.jpg"
+     alt="Dither-0.1">
+
+<br><br><br><br><br><br>
+
+<div class="lightbox" id="lightbox">
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<script>
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+
+  document.querySelectorAll(".exhibition-image").forEach(img => {
+    img.addEventListener("click", () => {
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightbox.style.display = "flex";
+    });
+  });
+
+  lightbox.addEventListener("click", () => {
+    lightbox.style.display = "none";
+    lightboxImg.src = "";
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      lightbox.style.display = "none";
+      lightboxImg.src = "";
+    }
+  });
+</script>
+
+</body>
+</html>
